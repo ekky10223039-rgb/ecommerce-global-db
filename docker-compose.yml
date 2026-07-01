@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  db_master_asia:
+    image: postgres:15-alpine
+    container_name: db_master_asia
+    environment:
+      POSTGRES_USER: admin_global
+      POSTGRES_PASSWORD: SuperSecurePassword2026
+      POSTGRES_DB: ecommerce_global
+    ports:
+      - "5431:5432"
+    volumes:
+      - data_asia:/var/lib/postgresql/data
+    networks:
+      - global_ecommerce_network
+
+  db_master_europe:
+    image: postgres:15-alpine
+    container_name: db_master_europe
+    environment:
+      POSTGRES_USER: admin_global
+      POSTGRES_PASSWORD: SuperSecurePassword2026
+      POSTGRES_DB: ecommerce_global
+    ports:
+      - "5432:5432"
+    volumes:
+      - data_europe:/var/lib/postgresql/data
+    networks:
+      - global_ecommerce_network
+
+  db_master_us:
+    image: postgres:15-alpine
+    container_name: db_master_us
+    environment:
+      POSTGRES_USER: admin_global
+      POSTGRES_PASSWORD: SuperSecurePassword2026
+      POSTGRES_DB: ecommerce_global
+    ports:
+      - "5433:5432"
+    volumes:
+      - data_us:/var/lib/postgresql/data
+    networks:
+      - global_ecommerce_network
+
+networks:
+  global_ecommerce_network:
+    driver: bridge
+
+volumes:
+  data_asia:
+  data_europe:
+  data_us:
